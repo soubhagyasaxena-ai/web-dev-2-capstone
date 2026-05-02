@@ -1,0 +1,68 @@
+:root {
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1a1a1a;
+  --bg-hover: #1f1f1f;
+  --border: #2a2a2a;
+  --border-bright: #3a3a3a;
+
+  --text-primary: #e8e8e8;
+  --text-secondary: #888;
+  --text-muted: #555;
+
+  --green: #00c47a;
+  --green-dim: #00c47a22;
+  --red: #ff4d4d;
+  --red-dim: #ff4d4d22;
+  --blue: #4da8ff;
+  --blue-dim: #4da8ff15;
+  --amber: #f0a500;
+  --amber-dim: #f0a50015;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flash-green {
+  0%   { background: var(--green-dim); }
+  100% { background: transparent; }
+}
+
+@keyframes flash-red {
+  0%   { background: var(--red-dim); }
+  100% { background: transparent; }
+}
+
+.flash-green { animation: flash-green 0.8s ease-out; }
+.flash-red   { animation: flash-red   0.8s ease-out; }
